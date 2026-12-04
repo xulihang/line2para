@@ -70,6 +70,39 @@ line2Para.setBalloonSplitEnabled(false);
 `groupDetailed(...)` exposes the per-line labels (`result.balloonLabels`, `-1`
 when unknown) and the refinement time (`result.balloonMillis()`).
 
+### Colour-heavy pages
+
+The style input includes foreground/background colour differences. On a
+coloured CG every column can sit on a different background, which the model can
+read as evidence for separate bubbles. The two colour-difference columns can be
+neutralised without touching the stroke features:
+
+```java
+line2Para.setColorStyleEnabled(false);
+```
+
+This is off by default (the reference features are kept); enable the neutral
+mode for coloured artwork and leave it on for black-and-white bubbles.
+
+For diagnostics, `line2Para.setStyleEnabled(false)` zeroes the whole style input
+(geometry and layout only; node brightness remains). It can show how much a
+grouping decision depends on appearance.
+
+### Non-balloon text blocks
+
+When no line has a trusted bubble-interior label, the page is treated as a
+balloonless text block (caption, narration, coloured CG). In that case adjacent
+model groups are merged when their gap is small relative to the line thickness
+and their text colours match; a wide gap or a colour change starts a new
+paragraph. This fixes model fragmentation on continuous column text while
+leaving balloon pages untouched.
+
+```java
+line2Para.setLayoutMergeEnabled(false); // disable the fallback
+```
+
+`result.layoutMillis()` reports the fallback time.
+
 ## Demo
 
 `Demo` reads an ImageTrans project (`.itp`), runs the bundled sample image, and
@@ -82,6 +115,11 @@ $cp = "target\classes;" + (Get-Content target\cp.txt)
 java -cp $cp com.xulihang.line2para.Demo `
   line2para_1_2-epoch12-signed-1.625.onnx 18_094.jpg Untitled.itp
 ```
+
+An optional fifth argument accepts comma-separated flags: `raw` skips the
+speech-balloon refinement, `nocolor` neutralises the colour-difference style
+columns, `nostyle` zeroes the whole style input, `nolayout` disables the
+non-balloon fallback (`raw,nocolor` etc. combine).
 
 Output on the bundled sample starts with:
 

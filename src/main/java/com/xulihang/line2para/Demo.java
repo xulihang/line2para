@@ -47,15 +47,26 @@ public final class Demo {
         Line2Para.Image image = Line2Para.Image.fromMat(mat);
 
         try (Line2Para line2Para = new Line2Para(modelPath)) {
-            if (args.length > 4 && args[4].equalsIgnoreCase("raw")) {
-                line2Para.setBalloonSplitEnabled(false);
+            if (args.length > 4) {
+                for (String option : args[4].split(",")) {
+                    if (option.equalsIgnoreCase("raw")) {
+                        line2Para.setBalloonSplitEnabled(false);
+                    } else if (option.equalsIgnoreCase("nocolor")) {
+                        line2Para.setColorStyleEnabled(false);
+                    } else if (option.equalsIgnoreCase("nostyle")) {
+                        line2Para.setStyleEnabled(false);
+                    } else if (option.equalsIgnoreCase("nolayout")) {
+                        line2Para.setLayoutMergeEnabled(false);
+                    }
+                }
             }
             Line2Para.Result result = line2Para.groupDetailed(image, rects);
             System.out.printf("image=%dx%d boxes=%d candidates=%d%n",
                     image.width, image.height, rects.length, result.candidateCount);
-            System.out.printf("time: feature=%.2fms inference=%.2fms decode=%.2fms balloon=%.2fms total=%.2fms%n",
+            System.out.printf("time: feature=%.2fms inference=%.2fms decode=%.2fms balloon=%.2fms layout=%.2fms total=%.2fms%n",
                     result.featureMillis(), result.inferenceMillis(),
-                    result.decodeMillis(), result.balloonMillis(), result.totalMillis());
+                    result.decodeMillis(), result.balloonMillis(), result.layoutMillis(),
+                    result.totalMillis());
             System.out.println("logits=" + formatLogits(result.logits));
             for (int g = 0; g < result.groups.size(); g++) {
                 System.out.println("paragraph " + (g + 1) + ": " + result.groups.get(g));

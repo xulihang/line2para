@@ -32,9 +32,11 @@ final class PageFeatures {
         final double[][][] geometry;
         final double[][] style;
         final double[][] layout;
+        /** Per-line appearance features (10 columns), empty when unused. */
+        final double[][] appearance;
 
         Page(double[][][] quads, boolean[] vertical, int[][] pairs, double[][] nodes,
-             double[][][] geometry, double[][] style, double[][] layout) {
+             double[][][] geometry, double[][] style, double[][] layout, double[][] appearance) {
             this.quads = quads;
             this.vertical = vertical;
             this.pairs = pairs;
@@ -42,6 +44,7 @@ final class PageFeatures {
             this.geometry = geometry;
             this.style = style;
             this.layout = layout;
+            this.appearance = appearance;
         }
     }
 
@@ -67,7 +70,7 @@ final class PageFeatures {
         double[][] nodes = new double[n][3];
         if (pairs.length == 0) {
             return new Page(quads, vertical, pairs, nodes,
-                    new double[0][][], new double[0][], new double[0][]);
+                    new double[0][][], new double[0][], new double[0][], new double[0][]);
         }
 
         double[][] appearance = new double[n][];
@@ -113,7 +116,7 @@ final class PageFeatures {
             style[e] = Appearance.pair(appearance[a], appearance[b]);
             System.arraycopy(layouts[e], 0, layout[e], 0, 7);
         }
-        return new Page(quads, vertical, pairs, nodes, geometry, style, layout);
+        return new Page(quads, vertical, pairs, nodes, geometry, style, layout, appearance);
     }
 
     // ---- shared geometry helpers ----

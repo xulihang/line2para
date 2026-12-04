@@ -43,6 +43,9 @@ public final class Line2Para implements AutoCloseable {
     private final OrtSession session;
     private final AtomicBoolean closed = new AtomicBoolean(false);
     private boolean balloonSplit = true;
+    private boolean layoutMerge = true;
+    private boolean colorStyle = true;
+    private boolean styleEnabled = true;
 
     /** Load the paragraph model from disk. */
     public Line2Para(String modelPath) throws OrtException {
@@ -112,13 +115,47 @@ public final class Line2Para implements AutoCloseable {
         List<List<Integer>> groups = Decoder.decode(page, logits);
         long t3 = System.nanoTime();
         int[] balloonLabels = new int[0];
+        long balloonNanos = 0;
+        long layoutNanos = 0;
         if (balloonSplit && hasMultiLineGroup(groups)) {
+            long balloonStart = System.nanoTime();
             balloonLabels = BalloonSplit.labels(image, page.quads);
             groups = BalloonSplit.split(groups, page.pairs, logits, balloonLabels);
+            balloonNanos = System.nanoTime() - balloonStart;
+            if (layoutMerge && trustedFraction(balloonLabels) < 0.25) {
+                long layoutStart = System.nanoTime();
+                groups = LayoutMerge.merge(image, page, groups);
+                layoutNanos = System.nanoTime() - layoutStart;
+            }
         }
-        long t4 = System.nanoTime();
         return new Result(groups, logits, page.pairs, balloonLabels,
-                t1 - t0, t2 - t1, t3 - t2, t4 - t3);
+                t1 - t0, t2 - t1, t3 - t2, balloonNanos, layoutNanos);
+    }
+
+    private static double trustedFraction(int[] labels) {
+        if (labels.length == 0) {
+            return 1.0;
+        }
+        int trusted = 0;
+        for (int label : labels) {
+            if (label >= 0) {
+                trusted++;
+            }
+        }
+        return trusted / (double) labels.length;
+    }
+
+    /**
+     * Enable or disable the non-balloon layout fallback (enabled by default).
+     * It only runs when no line has a trusted bubble-interior label, and merges
+     * adjacent groups with a small gap and matching text colour.
+     */
+    public void setLayoutMergeEnabled(boolean enabled) {
+        this.layoutMerge = enabled;
+    }
+
+    public boolean isLayoutMergeEnabled() {
+        return layoutMerge;
     }
 
     private static boolean hasMultiLineGroup(List<List<Integer>> groups) {
@@ -141,6 +178,34 @@ public final class Line2Para implements AutoCloseable {
 
     public boolean isBalloonSplitEnabled() {
         return balloonSplit;
+    }
+
+    /**
+     * Experimental switch for coloured pages. When disabled, the two colour
+     * difference columns of the style input are zeroed so background colour
+     * changes across the artwork no longer look like evidence for separate
+     * bubbles. Enabled by default, matching the reference features.
+     */
+    public void setColorStyleEnabled(boolean enabled) {
+        this.colorStyle = enabled;
+    }
+
+    public boolean isColorStyleEnabled() {
+        return colorStyle;
+    }
+
+    /**
+     * Diagnostic switch that zeroes the whole style input. With style disabled
+     * the scorer sees geometry and layout only (node brightness remains in the
+     * node features). Useful for isolating how much appearance drives a
+     * grouping decision.
+     */
+    public void setStyleEnabled(boolean enabled) {
+        this.styleEnabled = enabled;
+    }
+
+    public boolean isStyleEnabled() {
+        return styleEnabled;
     }
 
     private float[] score(PageFeatures.Page page) throws OrtException {
@@ -172,7 +237,11 @@ public final class Line2Para implements AutoCloseable {
         float[] styleFlat = new float[edges * 6];
         for (int e = 0; e < edges; e++) {
             for (int k = 0; k < 6; k++) {
-                styleFlat[e * 6 + k] = (float) page.style[e][k];
+                float value = (float) page.style[e][k];
+                if (!styleEnabled || (!colorStyle && (k == 0 || k == 1))) {
+                    value = 0.0f;
+                }
+                styleFlat[e * 6 + k] = value;
             }
         }
         float[] layoutFlat = new float[edges * 7];
@@ -246,9 +315,11 @@ public final class Line2Para implements AutoCloseable {
         public final long inferenceNanos;
         public final long decodeNanos;
         public final long balloonNanos;
+        public final long layoutNanos;
 
         Result(List<List<Integer>> groups, float[] logits, int[][] pairs, int[] balloonLabels,
-               long featureNanos, long inferenceNanos, long decodeNanos, long balloonNanos) {
+               long featureNanos, long inferenceNanos, long decodeNanos, long balloonNanos,
+               long layoutNanos) {
             this.groups = groups;
             this.logits = logits;
             this.pairs = pairs;
@@ -258,6 +329,7 @@ public final class Line2Para implements AutoCloseable {
             this.inferenceNanos = inferenceNanos;
             this.decodeNanos = decodeNanos;
             this.balloonNanos = balloonNanos;
+            this.layoutNanos = layoutNanos;
         }
 
         public double featureMillis() {
@@ -276,8 +348,13 @@ public final class Line2Para implements AutoCloseable {
             return balloonNanos / 1_000_000.0;
         }
 
+        public double layoutMillis() {
+            return layoutNanos / 1_000_000.0;
+        }
+
         public double totalMillis() {
-            return (featureNanos + inferenceNanos + decodeNanos + balloonNanos) / 1_000_000.0;
+            return (featureNanos + inferenceNanos + decodeNanos + balloonNanos + layoutNanos)
+                    / 1_000_000.0;
         }
     }
 

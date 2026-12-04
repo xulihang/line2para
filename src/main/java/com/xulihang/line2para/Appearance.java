@@ -212,7 +212,7 @@ final class Appearance {
         return bestIndex;
     }
 
-    private static double[] cyclicHsv(double[] bgr) {
+    static double[] cyclicHsv(double[] bgr) {
         double b = bgr[0];
         double g = bgr[1];
         double r = bgr[2];
