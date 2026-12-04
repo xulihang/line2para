@@ -334,30 +334,31 @@ final class Appearance {
 
     private static void sampleStroke(Line2Para.Image image, double[][] q, double center,
                                      double fraction, int[] samples, int[] histogram) {
-        double[][][] columns = new double[W][2][];
+        double[] topX = new double[W];
+        double[] topY = new double[W];
+        double[] bottomX = new double[W];
+        double[] bottomY = new double[W];
         for (int x = 0; x < W; x++) {
             double u = center + fraction * ((x + 0.5) / W - 0.5);
-            columns[x][0] = lerp(q[0], q[1], u);
-            columns[x][1] = lerp(q[3], q[2], u);
+            double oneMinus = 1.0 - u;
+            topX[x] = oneMinus * q[0][0] + u * q[1][0];
+            topY[x] = oneMinus * q[0][1] + u * q[1][1];
+            bottomX[x] = oneMinus * q[3][0] + u * q[2][0];
+            bottomY[x] = oneMinus * q[3][1] + u * q[2][1];
         }
         for (int y = 0; y < H; y++) {
             double v = (y + 0.5) / H;
+            double oneMinus = 1.0 - v;
             for (int x = 0; x < W; x++) {
-                double[] p = lerp(columns[x][0], columns[x][1], v);
-                if (visible(image, p[0], p[1])) {
-                    int g = quantizedGray(image, p[0], p[1]);
+                double px = oneMinus * topX[x] + v * bottomX[x];
+                double py = oneMinus * topY[x] + v * bottomY[x];
+                if (visible(image, px, py)) {
+                    int g = quantizedGray(image, px, py);
                     histogram[g]++;
                     samples[y * W + x] = g;
                 }
             }
         }
-    }
-
-    private static double[] lerp(double[] a, double[] b, double t) {
-        return new double[]{
-                (1.0 - t) * a[0] + t * b[0],
-                (1.0 - t) * a[1] + t * b[1]
-        };
     }
 
     private static int quantizedGray(Line2Para.Image image, double x, double y) {
@@ -369,26 +370,23 @@ final class Appearance {
         int y0 = Math.min(fixedY >> 5, image.height - 1);
         int y1 = Math.min(y0 + 1, image.height - 1);
         int fy = fixedY & 31;
-        int[] pix = {
-                y0 * image.width + x0,
-                y0 * image.width + x1,
-                y1 * image.width + x0,
-                y1 * image.width + x1
-        };
-        int[] weights = {
-                (32 - fx) * (32 - fy),
-                fx * (32 - fy),
-                (32 - fx) * fy,
-                fx * fy
-        };
+        int row0 = y0 * image.width;
+        int row1 = y1 * image.width;
+        int base00 = (row0 + x0) * 3;
+        int base01 = (row0 + x1) * 3;
+        int base10 = (row1 + x0) * 3;
+        int base11 = (row1 + x1) * 3;
+        int w00 = (32 - fx) * (32 - fy);
+        int w01 = fx * (32 - fy);
+        int w10 = (32 - fx) * fy;
+        int w11 = fx * fy;
+        byte[] pixels = image.bgr;
         int[] channels = new int[3];
         for (int d = 0; d < 3; d++) {
-            int sum = 0;
-            for (int i = 0; i < 4; i++) {
-                int px = pix[i] % image.width;
-                int py = pix[i] / image.width;
-                sum += weights[i] * image.channel(px, py, d);
-            }
+            int sum = w00 * (pixels[base00 + d] & 0xFF)
+                    + w01 * (pixels[base01 + d] & 0xFF)
+                    + w10 * (pixels[base10 + d] & 0xFF)
+                    + w11 * (pixels[base11 + d] & 0xFF);
             channels[d] = ((sum + 512) >> 10) & 0xFF;
         }
         return gray(channels[0], channels[1], channels[2]);

@@ -103,10 +103,14 @@ public final class Line2Para implements AutoCloseable {
         if (closed.get()) {
             throw new IllegalStateException("Line2Para is closed");
         }
+        long t0 = System.nanoTime();
         PageFeatures.Page page = PageFeatures.prepare(image, quads);
+        long t1 = System.nanoTime();
         float[] logits = score(page);
+        long t2 = System.nanoTime();
         List<List<Integer>> groups = Decoder.decode(page, logits);
-        return new Result(groups, logits, page.pairs.length);
+        long t3 = System.nanoTime();
+        return new Result(groups, logits, page.pairs.length, t1 - t0, t2 - t1, t3 - t2);
     }
 
     private float[] score(PageFeatures.Page page) throws OrtException {
@@ -205,11 +209,34 @@ public final class Line2Para implements AutoCloseable {
         public final List<List<Integer>> groups;
         public final float[] logits;
         public final int candidateCount;
+        public final long featureNanos;
+        public final long inferenceNanos;
+        public final long decodeNanos;
 
-        Result(List<List<Integer>> groups, float[] logits, int candidateCount) {
+        Result(List<List<Integer>> groups, float[] logits, int candidateCount,
+               long featureNanos, long inferenceNanos, long decodeNanos) {
             this.groups = groups;
             this.logits = logits;
             this.candidateCount = candidateCount;
+            this.featureNanos = featureNanos;
+            this.inferenceNanos = inferenceNanos;
+            this.decodeNanos = decodeNanos;
+        }
+
+        public double featureMillis() {
+            return featureNanos / 1_000_000.0;
+        }
+
+        public double inferenceMillis() {
+            return inferenceNanos / 1_000_000.0;
+        }
+
+        public double decodeMillis() {
+            return decodeNanos / 1_000_000.0;
+        }
+
+        public double totalMillis() {
+            return (featureNanos + inferenceNanos + decodeNanos) / 1_000_000.0;
         }
     }
 

@@ -1,0 +1,398 @@
+{
+    "settings": {
+        "targetLang": "zh",
+        "sourceLang": "en",
+        "intermediateResultFolder": "intermediateResults"
+    },
+    "images": {
+        "avengers.jpg": {
+            "boxes": [
+                {
+                    "geometry": {
+                        "X": 405,
+                        "width": 56,
+                        "Y": 73,
+                        "height": 26
+                    },
+                    "text": "VIPER."
+                },
+                {
+                    "geometry": {
+                        "X": 473,
+                        "width": 70,
+                        "Y": 118,
+                        "height": 25
+                    },
+                    "text": "REALLY?"
+                },
+                {
+                    "geometry": {
+                        "X": 402,
+                        "width": 64,
+                        "Y": 168,
+                        "height": 25
+                    },
+                    "text": "REALLY."
+                },
+                {
+                    "geometry": {
+                        "X": 473,
+                        "width": 74,
+                        "Y": 208,
+                        "height": 27
+                    },
+                    "text": "MADAME"
+                },
+                {
+                    "geometry": {
+                        "X": 475,
+                        "width": 70,
+                        "Y": 225,
+                        "height": 24
+                    },
+                    "text": "HYDRA?"
+                },
+                {
+                    "geometry": {
+                        "X": 114,
+                        "width": 127,
+                        "Y": 665,
+                        "height": 21
+                    },
+                    "text": "MADAME HYDRA."
+                },
+                {
+                    "geometry": {
+                        "X": 108,
+                        "width": 138,
+                        "Y": 678,
+                        "height": 24
+                    },
+                    "text": "VIPER. WHATEVER."
+                },
+                {
+                    "geometry": {
+                        "X": 158,
+                        "width": 40,
+                        "Y": 693,
+                        "height": 23
+                    },
+                    "text": "YES."
+                },
+                {
+                    "geometry": {
+                        "X": 90,
+                        "width": 73,
+                        "Y": 711,
+                        "height": 24
+                    },
+                    "text": "THE ONE"
+                },
+                {
+                    "geometry": {
+                        "X": 61,
+                        "width": 133,
+                        "Y": 725,
+                        "height": 27
+                    },
+                    "text": "WITH THE GREEN"
+                },
+                {
+                    "geometry": {
+                        "X": 100,
+                        "width": 55,
+                        "Y": 740,
+                        "height": 25
+                    },
+                    "text": "HAIR?"
+                },
+                {
+                    "geometry": {
+                        "X": 132,
+                        "width": 69,
+                        "Y": 770,
+                        "height": 24
+                    },
+                    "text": "YES, MY"
+                },
+                {
+                    "geometry": {
+                        "X": 122,
+                        "width": 86,
+                        "Y": 784,
+                        "height": 24
+                    },
+                    "text": "DEAR ANT-"
+                },
+                {
+                    "geometry": {
+                        "X": 142,
+                        "width": 47,
+                        "Y": 800,
+                        "height": 22
+                    },
+                    "text": "MAN."
+                },
+                {
+                    "geometry": {
+                        "X": 134,
+                        "width": 73,
+                        "Y": 1056,
+                        "height": 24
+                    },
+                    "text": "THE ONE"
+                },
+                {
+                    "geometry": {
+                        "X": 108,
+                        "width": 125,
+                        "Y": 1070,
+                        "height": 26
+                    },
+                    "text": "WITH THE SEXY"
+                },
+                {
+                    "geometry": {
+                        "X": 107,
+                        "width": 129,
+                        "Y": 1085,
+                        "height": 24
+                    },
+                    "text": "GREEN HAIR AND"
+                },
+                {
+                    "geometry": {
+                        "X": 142,
+                        "width": 59,
+                        "Y": 1101,
+                        "height": 21
+                    },
+                    "text": "GREEN"
+                },
+                {
+                    "geometry": {
+                        "X": 131,
+                        "width": 76,
+                        "Y": 1111,
+                        "height": 27
+                    },
+                    "text": "L LEATHER."
+                },
+                {
+                    "geometry": {
+                        "X": 195,
+                        "width": 44,
+                        "Y": 1134,
+                        "height": 25
+                    },
+                    "text": "YOU"
+                },
+                {
+                    "geometry": {
+                        "X": 164,
+                        "width": 108,
+                        "Y": 1150,
+                        "height": 24
+                    },
+                    "text": "HAVE A THING"
+                },
+                {
+                    "geometry": {
+                        "X": 270,
+                        "width": 75,
+                        "Y": 1153,
+                        "height": 24
+                    },
+                    "text": "I REALLY"
+                },
+                {
+                    "geometry": {
+                        "X": 174,
+                        "width": 85,
+                        "Y": 1164,
+                        "height": 24
+                    },
+                    "text": "FOR HER?"
+                },
+                {
+                    "geometry": {
+                        "X": 292,
+                        "width": 29,
+                        "Y": 1170,
+                        "height": 19
+                    },
+                    "text": "DO."
+                },
+                {
+                    "geometry": {
+                        "X": 386,
+                        "width": 107,
+                        "Y": 1217,
+                        "height": 24
+                    },
+                    "text": "YOU'RE A PIG,"
+                },
+                {
+                    "geometry": {
+                        "X": 562,
+                        "width": 95,
+                        "Y": 1215,
+                        "height": 24
+                    },
+                    "text": "JANET, AM I"
+                },
+                {
+                    "geometry": {
+                        "X": 399,
+                        "width": 78,
+                        "Y": 1233,
+                        "height": 21
+                    },
+                    "text": "HAWKEYE."
+                },
+                {
+                    "geometry": {
+                        "X": 561,
+                        "width": 92,
+                        "Y": 1229,
+                        "height": 24
+                    },
+                    "text": "WRONG?IS"
+                },
+                {
+                    "geometry": {
+                        "X": 472,
+                        "width": 90,
+                        "Y": 1250,
+                        "height": 24
+                    },
+                    "text": "YOU DON'T"
+                },
+                {
+                    "geometry": {
+                        "X": 561,
+                        "width": 91,
+                        "Y": 1242,
+                        "height": 27
+                    },
+                    "text": "HE BEING A"
+                },
+                {
+                    "geometry": {
+                        "X": 467,
+                        "width": 96,
+                        "Y": 1264,
+                        "height": 24
+                    },
+                    "text": "EVEN KNOW"
+                },
+                {
+                    "geometry": {
+                        "X": 588,
+                        "width": 42,
+                        "Y": 1258,
+                        "height": 23
+                    },
+                    "text": "PIG?"
+                },
+                {
+                    "geometry": {
+                        "X": 465,
+                        "width": 100,
+                        "Y": 1279,
+                        "height": 24
+                    },
+                    "text": "WHAT WE'RE"
+                },
+                {
+                    "geometry": {
+                        "X": 460,
+                        "width": 114,
+                        "Y": 1290,
+                        "height": 27
+                    },
+                    "text": "TALKING ABOUT,"
+                },
+                {
+                    "geometry": {
+                        "X": 474,
+                        "width": 83,
+                        "Y": 1307,
+                        "height": 24
+                    },
+                    "text": "JENNIFER."
+                },
+                {
+                    "geometry": {
+                        "X": 380,
+                        "width": 73,
+                        "Y": 1455,
+                        "height": 24
+                    },
+                    "text": "NO,YOU"
+                },
+                {
+                    "geometry": {
+                        "X": 346,
+                        "width": 135,
+                        "Y": 1466,
+                        "height": 27
+                    },
+                    "text": "ARE NOT WRONG."
+                },
+                {
+                    "geometry": {
+                        "X": 358,
+                        "width": 117,
+                        "Y": 1483,
+                        "height": 24
+                    },
+                    "text": "AND YES, HE IS"
+                },
+                {
+                    "geometry": {
+                        "X": 390,
+                        "width": 53,
+                        "Y": 1497,
+                        "height": 25
+                    },
+                    "text": "APIG."
+                },
+                {
+                    "geometry": {
+                        "X": 469,
+                        "width": 48,
+                        "Y": 1497,
+                        "height": 25
+                    },
+                    "text": "SEE?"
+                }
+            ]
+        }
+    },
+    "UISettings": {
+        "autosave": true,
+        "chinesePunc": false,
+        "dividerPosition": [
+            0.02723146747352496,
+            0.6263237518910741
+        ],
+        "translateAfterOCR": false,
+        "vertical": false,
+        "percent": 100,
+        "autoClean": true,
+        "removeSpaces": false,
+        "precisionMode": true,
+        "OCRAfterSelection": false,
+        "autoCapital": false,
+        "pannable": true,
+        "textMergingOperationForPanelDetection": 0,
+        "opacity": 100
+    },
+    "terms": {},
+    "dirPath": "G:\\imagetrans_project\\line2para-comics",
+    "previousOCR": {
+        "engineName": "rapid",
+        "lang": "1"
+    }
+}

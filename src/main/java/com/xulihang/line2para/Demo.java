@@ -50,6 +50,9 @@ public final class Demo {
             Line2Para.Result result = line2Para.groupDetailed(image, rects);
             System.out.printf("image=%dx%d boxes=%d candidates=%d%n",
                     image.width, image.height, rects.length, result.candidateCount);
+            System.out.printf("time: feature=%.2fms inference=%.2fms decode=%.2fms total=%.2fms%n",
+                    result.featureMillis(), result.inferenceMillis(),
+                    result.decodeMillis(), result.totalMillis());
             System.out.println("logits=" + formatLogits(result.logits));
             for (int g = 0; g < result.groups.size(); g++) {
                 System.out.println("paragraph " + (g + 1) + ": " + result.groups.get(g));
@@ -107,7 +110,7 @@ public final class Demo {
         return canvas;
     }
 
-    private static List<int[]> readBoxes(Path itp, String imageName) throws Exception {
+    static List<int[]> readBoxes(Path itp, String imageName) throws Exception {
         JsonObject root = JsonParser.parseString(
                 Files.readString(itp, StandardCharsets.UTF_8)).getAsJsonObject();
         JsonObject images = root.getAsJsonObject("images");
