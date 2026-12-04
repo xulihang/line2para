@@ -186,11 +186,11 @@ final class Appearance {
         }
     }
 
-    private static int gray(int b, int g, int r) {
+    static int gray(int b, int g, int r) {
         return ((3735 * b + 19235 * g + 9798 * r + (1 << 14)) >> 15) & 0xFF;
     }
 
-    private static int otsu(int[] histogram, int n) {
+    static int otsu(int[] histogram, int n) {
         long total = 0;
         for (int i = 0; i < histogram.length; i++) {
             total += (long) i * histogram[i];

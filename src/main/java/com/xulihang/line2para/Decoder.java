@@ -15,7 +15,7 @@ import java.util.function.Function;
  */
 final class Decoder {
 
-    private static final float SIGNED_THRESHOLD = 1.625f;
+    static final float SIGNED_THRESHOLD = 1.625f;
     private static final float SIGNED_VETO = -0.5f;
     private static final float SIGNED_SUPPORT = -0.65f;
     private static final double TOLERANCE = 1e-6;

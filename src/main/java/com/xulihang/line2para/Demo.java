@@ -50,9 +50,9 @@ public final class Demo {
             Line2Para.Result result = line2Para.groupDetailed(image, rects);
             System.out.printf("image=%dx%d boxes=%d candidates=%d%n",
                     image.width, image.height, rects.length, result.candidateCount);
-            System.out.printf("time: feature=%.2fms inference=%.2fms decode=%.2fms total=%.2fms%n",
+            System.out.printf("time: feature=%.2fms inference=%.2fms decode=%.2fms balloon=%.2fms total=%.2fms%n",
                     result.featureMillis(), result.inferenceMillis(),
-                    result.decodeMillis(), result.totalMillis());
+                    result.decodeMillis(), result.balloonMillis(), result.totalMillis());
             System.out.println("logits=" + formatLogits(result.logits));
             for (int g = 0; g < result.groups.size(); g++) {
                 System.out.println("paragraph " + (g + 1) + ": " + result.groups.get(g));

@@ -42,6 +42,7 @@ public final class Line2Para implements AutoCloseable {
     private final OrtEnvironment env;
     private final OrtSession session;
     private final AtomicBoolean closed = new AtomicBoolean(false);
+    private boolean balloonSplit = true;
 
     /** Load the paragraph model from disk. */
     public Line2Para(String modelPath) throws OrtException {
@@ -110,7 +111,36 @@ public final class Line2Para implements AutoCloseable {
         long t2 = System.nanoTime();
         List<List<Integer>> groups = Decoder.decode(page, logits);
         long t3 = System.nanoTime();
-        return new Result(groups, logits, page.pairs.length, t1 - t0, t2 - t1, t3 - t2);
+        int[] balloonLabels = new int[0];
+        if (balloonSplit && hasMultiLineGroup(groups)) {
+            balloonLabels = BalloonSplit.labels(image, page.quads);
+            groups = BalloonSplit.split(groups, page.pairs, logits, balloonLabels);
+        }
+        long t4 = System.nanoTime();
+        return new Result(groups, logits, page.pairs, balloonLabels,
+                t1 - t0, t2 - t1, t3 - t2, t4 - t3);
+    }
+
+    private static boolean hasMultiLineGroup(List<List<Integer>> groups) {
+        for (List<Integer> group : groups) {
+            if (group.size() > 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Enable or disable the speech-balloon boundary refinement (enabled by
+     * default). When disabled, only the ONNX model's signed partition decides
+     * the groups.
+     */
+    public void setBalloonSplitEnabled(boolean enabled) {
+        this.balloonSplit = enabled;
+    }
+
+    public boolean isBalloonSplitEnabled() {
+        return balloonSplit;
     }
 
     private float[] score(PageFeatures.Page page) throws OrtException {
@@ -208,19 +238,26 @@ public final class Line2Para implements AutoCloseable {
     public static final class Result {
         public final List<List<Integer>> groups;
         public final float[] logits;
+        public final int[][] pairs;
+        /** Trusted bubble-interior label per line, or -1 when unknown. */
+        public final int[] balloonLabels;
         public final int candidateCount;
         public final long featureNanos;
         public final long inferenceNanos;
         public final long decodeNanos;
+        public final long balloonNanos;
 
-        Result(List<List<Integer>> groups, float[] logits, int candidateCount,
-               long featureNanos, long inferenceNanos, long decodeNanos) {
+        Result(List<List<Integer>> groups, float[] logits, int[][] pairs, int[] balloonLabels,
+               long featureNanos, long inferenceNanos, long decodeNanos, long balloonNanos) {
             this.groups = groups;
             this.logits = logits;
-            this.candidateCount = candidateCount;
+            this.pairs = pairs;
+            this.balloonLabels = balloonLabels;
+            this.candidateCount = pairs.length;
             this.featureNanos = featureNanos;
             this.inferenceNanos = inferenceNanos;
             this.decodeNanos = decodeNanos;
+            this.balloonNanos = balloonNanos;
         }
 
         public double featureMillis() {
@@ -235,8 +272,12 @@ public final class Line2Para implements AutoCloseable {
             return decodeNanos / 1_000_000.0;
         }
 
+        public double balloonMillis() {
+            return balloonNanos / 1_000_000.0;
+        }
+
         public double totalMillis() {
-            return (featureNanos + inferenceNanos + decodeNanos) / 1_000_000.0;
+            return (featureNanos + inferenceNanos + decodeNanos + balloonNanos) / 1_000_000.0;
         }
     }
 

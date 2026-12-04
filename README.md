@@ -55,6 +55,21 @@ try (Line2Para line2Para = new Line2Para(
 Line direction (horizontal rows / vertical columns) is detected automatically,
 and the returned order follows the reference reading order.
 
+### Speech-balloon refinement
+
+The model occasionally chains a bubble into an adjacent one when they touch.
+By default the library labels each line with the connected light region (bubble
+interior) it sits in and refuses the model's merge-strength edges between two
+different regions. This splits such over-merges while leaving groups whose lines
+share one interior untouched. Disable it if you only want the raw model output:
+
+```java
+line2Para.setBalloonSplitEnabled(false);
+```
+
+`groupDetailed(...)` exposes the per-line labels (`result.balloonLabels`, `-1`
+when unknown) and the refinement time (`result.balloonMillis()`).
+
 ## Demo
 
 `Demo` reads an ImageTrans project (`.itp`), runs the bundled sample image, and
