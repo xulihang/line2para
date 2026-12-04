@@ -1,0 +1,137 @@
+{
+    "settings": {
+        "targetLang": "zh",
+        "sourceLang": "ja",
+        "intermediateResultFolder": "intermediateResults"
+    },
+    "images": {
+        "capture001.jpg": {
+            "boxes": [
+                {
+                    "geometry": {
+                        "X": 304,
+                        "width": 45,
+                        "Y": 176,
+                        "height": 723
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 829,
+                        "width": 45,
+                        "Y": 168,
+                        "height": 718
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 437,
+                        "width": 43,
+                        "Y": 168,
+                        "height": 732
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 566,
+                        "width": 43,
+                        "Y": 165,
+                        "height": 692
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 787,
+                        "width": 42,
+                        "Y": 170,
+                        "height": 439
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 480,
+                        "width": 43,
+                        "Y": 167,
+                        "height": 537
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 260,
+                        "width": 43,
+                        "Y": 171,
+                        "height": 664
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 524,
+                        "width": 42,
+                        "Y": 168,
+                        "height": 401
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 741,
+                        "width": 45,
+                        "Y": 168,
+                        "height": 765
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 391,
+                        "width": 43,
+                        "Y": 168,
+                        "height": 876
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 654,
+                        "width": 45,
+                        "Y": 167,
+                        "height": 628
+                    },
+                    "text": ""
+                }
+            ]
+        }
+    },
+    "UISettings": {
+        "autosave": true,
+        "chinesePunc": false,
+        "dividerPosition": [
+            0.02723146747352496,
+            0.3585476550680787
+        ],
+        "translateAfterOCR": false,
+        "vertical": false,
+        "percent": 25,
+        "autoClean": true,
+        "removeSpaces": false,
+        "precisionMode": true,
+        "OCRAfterSelection": false,
+        "autoCapital": false,
+        "pannable": true,
+        "textMergingOperationForPanelDetection": 0,
+        "opacity": 100
+    },
+    "terms": {},
+    "dirPath": "G:\\imagetrans_project\\line2para-cg",
+    "previousOCR": {
+        "engineName": "rapid",
+        "lang": "3"
+    }
+}

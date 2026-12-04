@@ -47,6 +47,9 @@ public final class Demo {
         Line2Para.Image image = Line2Para.Image.fromMat(mat);
 
         try (Line2Para line2Para = new Line2Para(modelPath)) {
+            if (args.length > 4 && args[4].equalsIgnoreCase("raw")) {
+                line2Para.setBalloonSplitEnabled(false);
+            }
             Line2Para.Result result = line2Para.groupDetailed(image, rects);
             System.out.printf("image=%dx%d boxes=%d candidates=%d%n",
                     image.width, image.height, rects.length, result.candidateCount);
