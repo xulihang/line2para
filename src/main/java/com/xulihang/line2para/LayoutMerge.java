@@ -15,7 +15,7 @@ import java.util.List;
 final class LayoutMerge {
 
     private static final double COLOR_DISTANCE = 0.12;
-    private static final double GAP_RATIO = 0.5;
+    private static final double GAP_RATIO = 0.25;
     private static final double MIN_GAP = 1.0;
 
     private LayoutMerge() {

@@ -177,6 +177,117 @@
         "MaxWidthForInpainting": 2048
     },
     "images": {
+        "capture002.jpg": {
+            "boxes": [
+                {
+                    "geometry": {
+                        "X": 413,
+                        "width": 56,
+                        "Y": 49,
+                        "height": 374
+                    },
+                    "text": "(嫌だよあんな事"
+                },
+                {
+                    "geometry": {
+                        "X": 489,
+                        "width": 50,
+                        "Y": 45,
+                        "height": 446
+                    },
+                    "text": "昨日の事を思い出し身震いする"
+                },
+                {
+                    "geometry": {
+                        "X": 557,
+                        "width": 56,
+                        "Y": 46,
+                        "height": 825
+                    },
+                    "text": "(家に帰ったら……また叔父さんとセックスするのかな……)"
+                },
+                {
+                    "geometry": {
+                        "X": 631,
+                        "width": 53,
+                        "Y": 42,
+                        "height": 855
+                    },
+                    "text": "授業の内容も、友達との会話も、何も頭に入って来なかった."
+                },
+                {
+                    "geometry": {
+                        "X": 702,
+                        "width": 55,
+                        "Y": 44,
+                        "height": 515
+                    },
+                    "text": "口の中にまだ不快感が残っている……"
+                },
+                {
+                    "geometry": {
+                        "X": 776,
+                        "width": 50,
+                        "Y": 44,
+                        "height": 443
+                    },
+                    "text": "逃げるように学校へと向かった."
+                },
+                {
+                    "geometry": {
+                        "X": 814,
+                        "width": 49,
+                        "Y": 44,
+                        "height": 667
+                    },
+                    "text": "お風呂から上がった私は朝食も食べず歯を磨き、"
+                }
+            ],
+            "panels": [
+                {
+                    "X": 776,
+                    "width": 87,
+                    "Y": 44,
+                    "class": "",
+                    "height": 667
+                },
+                {
+                    "X": 702,
+                    "width": 55,
+                    "Y": 44,
+                    "class": "",
+                    "height": 515
+                },
+                {
+                    "X": 631,
+                    "width": 53,
+                    "Y": 42,
+                    "class": "",
+                    "height": 855
+                },
+                {
+                    "X": 557,
+                    "width": 56,
+                    "Y": 46,
+                    "class": "",
+                    "height": 825
+                },
+                {
+                    "X": 489,
+                    "width": 50,
+                    "Y": 45,
+                    "class": "",
+                    "height": 446
+                },
+                {
+                    "X": 413,
+                    "width": 56,
+                    "Y": 49,
+                    "class": "",
+                    "height": 374
+                }
+            ]
+        },
         "capture001.jpg": {
             "boxes": [
                 {
@@ -320,7 +431,7 @@
         ],
         "translateAfterOCR": false,
         "vertical": false,
-        "percent": 50,
+        "percent": 70,
         "autoClean": true,
         "removeSpaces": false,
         "precisionMode": true,
