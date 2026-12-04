@@ -1,2 +1,78 @@
 # line2para
-Java library for a line to paragraph model 
+
+Java library that groups OCR line boxes into paragraphs with the
+`line2para_1_2-epoch12-signed-1.625.onnx` model through ONNX Runtime.
+
+The model is the same one used by [Snow Shot](https://github.com/mg-chao/snow-shot);
+the feature extraction and signed partition decoder are Java ports of
+[simd-paddle-ocr-rs](https://github.com/mg-chao/simd-paddle-ocr-rs)
+(`src/paragraph/*`). No OCR text is used: the decision is based on line geometry
+and the pixels inside each line box.
+
+## Model contract
+
+| Input | Shape | Contents |
+| --- | --- | --- |
+| `node_features` | `N x 3` | `log1p(length / branch-median thickness)`, `thickness / length`, foreground value |
+| `pair_index` | `2 x E` | row 0 = first line index, row 1 = second line index |
+| `geometry` | `E x 2 x 12` | directed pair geometry for `(a,b)` and `(b,a)` |
+| `style` | `E x 6` | color/stroke differences of the pair |
+| `layout` | `E x 7` | neighborhood layout statistics |
+
+The single output `logits` has one value per candidate pair. Decoding uses the
+model's signed policy: merge at `>= 1.625`, exclude at `<= -0.5` with support
+`-0.65`.
+
+## Dependencies
+
+- `com.microsoft.onnxruntime:onnxruntime:1.20.0`
+- `org.openpnp:opencv:4.9.0-0` (image loading / `Mat` convenience overloads)
+- `com.google.code.gson:gson:2.10.1` (only for the demo's `.itp` reader)
+
+## Usage
+
+```java
+Line2Para.Image image = Line2Para.Image.fromMat(mat); // 8-bit BGR
+int[][] rects = {
+    {381, 744, 18, 125},
+    {401, 744, 20, 108}
+};
+
+try (Line2Para line2Para = new Line2Para(
+        "line2para_1_2-epoch12-signed-1.625.onnx")) {
+    List<List<Integer>> paragraphs = line2Para.group(image, rects);
+    // e.g. [[1, 0]] — original indices, in reading order
+}
+```
+
+- `group(Image, int[][])` takes `{x, y, width, height}` rects in source pixels.
+- `group(Image, double[][][])` takes arbitrary quadrilaterals (four `{x, y}`
+  points each, any winding order).
+- `group(Mat, List<Rect>)` is the OpenCV convenience overload.
+- `groupDetailed(...)` also exposes the per-candidate logits.
+- `new Line2Para(byte[])` loads the model from memory, for Android assets.
+
+Line direction (horizontal rows / vertical columns) is detected automatically,
+and the returned order follows the reference reading order.
+
+## Demo
+
+`Demo` reads an ImageTrans project (`.itp`), runs the bundled sample image, and
+prints the paragraphs it finds:
+
+```powershell
+mvn -q -DskipTests package
+mvn -q dependency:build-classpath "-Dmdep.outputFile=target\cp.txt"
+$cp = "target\classes;" + (Get-Content target\cp.txt)
+java -cp $cp com.xulihang.line2para.Demo `
+  line2para_1_2-epoch12-signed-1.625.onnx 18_094.jpg Untitled.itp
+```
+
+Output on the bundled sample starts with:
+
+```
+image=707x1100 boxes=17 candidates=72
+paragraph 1: [15]
+paragraph 2: [7, 10, 12, 8, 13]
+...
+```

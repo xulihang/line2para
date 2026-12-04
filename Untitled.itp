@@ -1,0 +1,193 @@
+{
+    "settings": {
+        "targetLang": "en",
+        "sourceLang": "ja",
+        "intermediateResultFolder": "intermediateResults"
+    },
+    "images": {
+        "18_094.jpg": {
+            "boxes": [
+                {
+                    "geometry": {
+                        "X": 381,
+                        "width": 18,
+                        "Y": 744,
+                        "height": 125
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 401,
+                        "width": 20,
+                        "Y": 744,
+                        "height": 108
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 38,
+                        "width": 26,
+                        "Y": 740,
+                        "height": 108
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 64,
+                        "width": 18,
+                        "Y": 740,
+                        "height": 116
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 338,
+                        "width": 17,
+                        "Y": 741,
+                        "height": 75
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 326,
+                        "width": 26,
+                        "Y": 895,
+                        "height": 56
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 285,
+                        "width": 27,
+                        "Y": 740,
+                        "height": 58
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 607,
+                        "width": 25,
+                        "Y": 739,
+                        "height": 75
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 535,
+                        "width": 28,
+                        "Y": 739,
+                        "height": 97
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 83,
+                        "width": 29,
+                        "Y": 739,
+                        "height": 58
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 585,
+                        "width": 22,
+                        "Y": 739,
+                        "height": 109
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 311,
+                        "width": 26,
+                        "Y": 740,
+                        "height": 91
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 560,
+                        "width": 27,
+                        "Y": 739,
+                        "height": 133
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 513,
+                        "width": 19,
+                        "Y": 739,
+                        "height": 58
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 309,
+                        "width": 15,
+                        "Y": 895,
+                        "height": 39
+                    },
+                    "text": ""
+                },
+                {
+                    "geometry": {
+                        "X": 581,
+                        "width": 39,
+                        "Y": 540,
+                        "height": 77
+                    },
+                    "text": "",
+                    "target": ""
+                },
+                {
+                    "geometry": {
+                        "X": 126,
+                        "width": 35,
+                        "Y": 542,
+                        "height": 79
+                    },
+                    "text": "",
+                    "target": ""
+                }
+            ]
+        }
+    },
+    "UISettings": {
+        "autosave": true,
+        "chinesePunc": false,
+        "dividerPosition": [
+            0.02723146747352496,
+            0.7549167927382754
+        ],
+        "translateAfterOCR": false,
+        "vertical": false,
+        "percent": 100,
+        "autoClean": true,
+        "removeSpaces": false,
+        "precisionMode": true,
+        "OCRAfterSelection": false,
+        "autoCapital": false,
+        "pannable": true,
+        "textMergingOperationForPanelDetection": 0,
+        "opacity": 100
+    },
+    "terms": {},
+    "dirPath": "G:\\imagetrans_project\\line2para",
+    "previousOCR": {
+        "engineName": "rapid",
+        "lang": "3"
+    }
+}
