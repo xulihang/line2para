@@ -43,6 +43,7 @@ public final class Line2Para implements AutoCloseable {
     private final OrtSession session;
     private final AtomicBoolean closed = new AtomicBoolean(false);
     private boolean balloonSplit = true;
+    private boolean annotationSplit = true;
     private boolean layoutMerge = true;
     private boolean colorStyle = true;
     private boolean styleEnabled = true;
@@ -114,22 +115,31 @@ public final class Line2Para implements AutoCloseable {
         long t2 = System.nanoTime();
         List<List<Integer>> groups = Decoder.decode(page, logits);
         long t3 = System.nanoTime();
+        boolean multiLine = hasMultiLineGroup(groups);
         int[] balloonLabels = new int[0];
         long balloonNanos = 0;
+        long annotationNanos = 0;
         long layoutNanos = 0;
-        if (balloonSplit && hasMultiLineGroup(groups)) {
+        boolean labelsComputed = false;
+        if (balloonSplit && multiLine) {
             long balloonStart = System.nanoTime();
             balloonLabels = BalloonSplit.labels(image, page.quads);
             groups = BalloonSplit.split(groups, page.pairs, logits, balloonLabels);
             balloonNanos = System.nanoTime() - balloonStart;
-            if (layoutMerge && trustedFraction(balloonLabels) < 0.25) {
-                long layoutStart = System.nanoTime();
-                groups = LayoutMerge.merge(image, page, groups);
-                layoutNanos = System.nanoTime() - layoutStart;
-            }
+            labelsComputed = true;
+        }
+        if (annotationSplit && hasMultiLineGroup(groups)) {
+            long annotationStart = System.nanoTime();
+            groups = AnnotationSplit.split(page, groups);
+            annotationNanos = System.nanoTime() - annotationStart;
+        }
+        if (labelsComputed && layoutMerge && trustedFraction(balloonLabels) < 0.25) {
+            long layoutStart = System.nanoTime();
+            groups = LayoutMerge.merge(image, page, groups);
+            layoutNanos = System.nanoTime() - layoutStart;
         }
         return new Result(groups, logits, page.pairs, balloonLabels,
-                t1 - t0, t2 - t1, t3 - t2, balloonNanos, layoutNanos);
+                t1 - t0, t2 - t1, t3 - t2, balloonNanos, annotationNanos, layoutNanos);
     }
 
     private static double trustedFraction(int[] labels) {
@@ -156,6 +166,15 @@ public final class Line2Para implements AutoCloseable {
 
     public boolean isLayoutMergeEnabled() {
         return layoutMerge;
+    }
+
+    /** Enable or disable the marginal-annotation split (enabled by default). */
+    public void setAnnotationSplitEnabled(boolean enabled) {
+        this.annotationSplit = enabled;
+    }
+
+    public boolean isAnnotationSplitEnabled() {
+        return annotationSplit;
     }
 
     private static boolean hasMultiLineGroup(List<List<Integer>> groups) {
@@ -315,11 +334,12 @@ public final class Line2Para implements AutoCloseable {
         public final long inferenceNanos;
         public final long decodeNanos;
         public final long balloonNanos;
+        public final long annotationNanos;
         public final long layoutNanos;
 
         Result(List<List<Integer>> groups, float[] logits, int[][] pairs, int[] balloonLabels,
                long featureNanos, long inferenceNanos, long decodeNanos, long balloonNanos,
-               long layoutNanos) {
+               long annotationNanos, long layoutNanos) {
             this.groups = groups;
             this.logits = logits;
             this.pairs = pairs;
@@ -329,6 +349,7 @@ public final class Line2Para implements AutoCloseable {
             this.inferenceNanos = inferenceNanos;
             this.decodeNanos = decodeNanos;
             this.balloonNanos = balloonNanos;
+            this.annotationNanos = annotationNanos;
             this.layoutNanos = layoutNanos;
         }
 
@@ -348,13 +369,17 @@ public final class Line2Para implements AutoCloseable {
             return balloonNanos / 1_000_000.0;
         }
 
+        public double annotationMillis() {
+            return annotationNanos / 1_000_000.0;
+        }
+
         public double layoutMillis() {
             return layoutNanos / 1_000_000.0;
         }
 
         public double totalMillis() {
-            return (featureNanos + inferenceNanos + decodeNanos + balloonNanos + layoutNanos)
-                    / 1_000_000.0;
+            return (featureNanos + inferenceNanos + decodeNanos + balloonNanos
+                    + annotationNanos + layoutNanos) / 1_000_000.0;
         }
     }
 

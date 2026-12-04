@@ -39,7 +39,7 @@ public final class Benchmark {
         try (Line2Para line2Para = new Line2Para(modelPath)) {
             System.out.printf("model load: %.1f ms%n", (System.nanoTime() - t0) / 1e6);
             System.out.println();
-            System.out.println("case               boxes  pairs  feature  infer  decode  balloon  layout  total  p95");
+            System.out.println("case               boxes  pairs  feature  infer  decode  balloon  annotation  layout  total  p95");
 
             bench(line2Para, image, rects, "sample", 20, iterations);
             for (int n : new int[]{100, 300, 600}) {
@@ -60,6 +60,7 @@ public final class Benchmark {
         double[] inference = new double[iterations];
         double[] decode = new double[iterations];
         double[] balloon = new double[iterations];
+        double[] annotation = new double[iterations];
         double[] layout = new double[iterations];
         double[] total = new double[iterations];
         int pairs = 0;
@@ -69,14 +70,15 @@ public final class Benchmark {
             inference[i] = result.inferenceMillis();
             decode[i] = result.decodeMillis();
             balloon[i] = result.balloonMillis();
+            annotation[i] = result.annotationMillis();
             layout[i] = result.layoutMillis();
             total[i] = result.totalMillis();
             pairs = result.candidateCount;
         }
-        System.out.printf("%-18s %5d %6d %7.2f %6.2f %7.2f %8.2f %7.2f %6.2f %6.2f%n",
+        System.out.printf("%-18s %5d %6d %7.2f %6.2f %7.2f %8.2f %10.2f %7.2f %6.2f %6.2f%n",
                 label, rects.length, pairs, average(feature), average(inference),
-                average(decode), average(balloon), average(layout), average(total),
-                percentile(total, 95));
+                average(decode), average(balloon), average(annotation), average(layout),
+                average(total), percentile(total, 95));
     }
 
     private static int[][] synthetic(int width, int height, int count) {

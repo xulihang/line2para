@@ -70,6 +70,19 @@ line2Para.setBalloonSplitEnabled(false);
 `groupDetailed(...)` exposes the per-line labels (`result.balloonLabels`, `-1`
 when unknown) and the refinement time (`result.balloonMillis()`).
 
+### Marginal-annotation split
+
+Horizontal groups are also checked for small side notes such as "小声". A line
+is split into its own paragraph when it does not overlap the main text column
+horizontally, or when it is the bottom line, clearly shorter than the tallest
+line, and separated by a positive gap. Disable it with:
+
+```java
+line2Para.setAnnotationSplitEnabled(false);
+```
+
+`result.annotationMillis()` reports the split time.
+
 ### Colour-heavy pages
 
 The style input includes foreground/background colour differences. On a
@@ -119,7 +132,8 @@ java -cp $cp com.xulihang.line2para.Demo `
 An optional fifth argument accepts comma-separated flags: `raw` skips the
 speech-balloon refinement, `nocolor` neutralises the colour-difference style
 columns, `nostyle` zeroes the whole style input, `nolayout` disables the
-non-balloon fallback (`raw,nocolor` etc. combine).
+non-balloon fallback, `noannot` disables the marginal-annotation split
+(`raw,nocolor` etc. combine).
 
 Output on the bundled sample starts with:
 
