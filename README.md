@@ -55,6 +55,62 @@ try (Line2Para line2Para = new Line2Para(
 Line direction (horizontal rows / vertical columns) is detected automatically,
 and the returned order follows the reference reading order.
 
+## How it works
+
+1. **Direction detection.** Each quadrilateral's longest side decides whether it
+   belongs to a horizontal row or a vertical column; ambiguous boxes inherit
+   the direction of their nearest anchor.
+2. **Candidate graph.** Within one direction, each line nominates a few nearby
+   lines (text, centre, above/below and left/right neighbours). Every unique
+   pair becomes one edge, so a page has a few edges per line instead of an N²
+   graph.
+3. **Features.** Node features describe length, thickness and brightness. Each
+   directed edge carries geometry (gap, overlap, displacement, angle), style
+   (foreground/background colour, stroke width) and layout (indent, width rank,
+   mutual nearest neighbour, gap asymmetry) statistics.
+4. **ONNX scoring.** The model is a four-layer relational graph network. It
+   scores every directed edge and averages the two directions into one logit
+   per candidate pair.
+5. **Signed decode.** A logit `>= 1.625` proposes a merge and `<= -0.5` proposes
+   an exclusion. Proposals are applied strongest-first, so a strong exclusion
+   can veto a weak merge and a stronger merge chain can override a weak one.
+   This avoids the transitive-chaining failure of plain thresholded graphs.
+6. **Refinements.** Optional balloon, annotation and layout passes (below)
+   correct known failure modes.
+7. **Reading order.** Groups are ordered in their own frame: rows top-to-bottom
+   and columns right-to-left for vertical text, left-to-right for horizontal
+   text.
+
+## Why the model
+
+The model is more than a colour/distance threshold. It learns how to weigh
+geometry, style and layout together, so the same weights work across scales,
+fonts, bubble shapes and mixed horizontal/vertical layouts without per-page
+tuning. The signed decoder adds evidence strength and exclusions, which stops a
+single bad edge from merging two paragraphs through a chain.
+
+Pure colour+distance rules can match it on clean, regular columns (captions,
+two-column prose) and are cheaper. They become brittle when bubbles overlap,
+have tails or curved borders, when several bubbles share one white background,
+or when line spacing is irregular. The model's advantage is on those pages;
+the layout/annotation passes below cover regular, balloonless pages where the
+model's training domain (manga bubbles) does not fit.
+
+On the bundled samples the default pipeline produces 7 paragraphs for the manga
+page, 15 for the comic page (including three linked bubbles split correctly),
+15 panels for the webtoon, 4 and 6 for the coloured-CG pages, and 10 of 14
+panels for the two-column document. The remaining document mismatches are a
+section heading and two list-item boundaries whose geometry is identical to the
+adjacent line, so they need OCR text or panel data rather than geometry.
+
+The model is always used. The switches below change features or add
+post-processing; there is no separate rule-only engine.
+
+## Refinements
+
+All refinements are enabled by default and the full style input is used, unless
+noted otherwise.
+
 ### Speech-balloon refinement
 
 The model occasionally chains a bubble into an adjacent one when they touch.
@@ -94,8 +150,8 @@ neutralised without touching the stroke features:
 line2Para.setColorStyleEnabled(false);
 ```
 
-This is off by default (the reference features are kept); enable the neutral
-mode for coloured artwork and leave it on for black-and-white bubbles.
+The neutral mode is off by default; the reference style features are kept. Use
+it for coloured artwork and leave it off for black-and-white bubbles.
 
 For diagnostics, `line2Para.setStyleEnabled(false)` zeroes the whole style input
 (geometry and layout only; node brightness remains). It can show how much a
